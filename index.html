@@ -1,843 +1,482 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sergio Rivera — Portfolio</title>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
-  <link rel="stylesheet" href="style.css" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sergio Rivera, desarrollador Full Stack Junior en Madrid (Java, Spring Boot, React)</title>
+<meta name="description" content="Sergio Rivera, Desarrollador Full Stack Junior en Madrid: Java y Spring Boot en el backend, React y TypeScript en el frontend. Desarrollador web en Fama 36.">
+<meta name="theme-color" content="#E8EBE8">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:title" content="Sergio Rivera · Desarrollador Full Stack Junior (Java/Spring Boot + React)">
+<meta property="og:description" content="Su trayectoria como una ruta: SMR, Abai Technologies, DAM, prácticas de Java en BNP Paribas y, hoy, desarrollador web en Fama 36. Proyectos: PokéLab, CodeGuard y ZoneFlow.">
+<meta property="og:image" content="https://portfolio-ashen-alpha-54.vercel.app/assets/og.jpg">
+<meta property="og:url" content="https://portfolio-ashen-alpha-54.vercel.app/">
+<link rel="canonical" href="https://portfolio-ashen-alpha-54.vercel.app/">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Sergio Rivera, Desarrollador Full Stack Junior · Java/Spring Boot + React, sobre un mapa de curvas de nivel con su ruta profesional en naranja.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23111412'/%3E%3Cpath d='M5 24 L13 12 L18 18 L21 14 L27 24Z' fill='%23FF4D00'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/bricolage-grotesque-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/estilo.css">
+<script>
+  // Modo decidido antes de pintar: 3D solo en escritorio (≥ 1024 px), con movimiento y WebGL2.
+  (function () {
+    var d = document.documentElement, ok = false;
+    try { ok = !!document.createElement('canvas').getContext('webgl2'); } catch (e) {}
+    var movil = matchMedia('(max-width: 1023px)').matches, quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    d.className = (ok && !movil && !quieto) ? 'js m3d' : 'js mfijo';
+  })();
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Sergio Rivera",
+  "jobTitle": "Desarrollador Full Stack Junior",
+  "worksFor": { "@type": "Organization", "name": "Fama 36" },
+  "address": { "@type": "PostalAddress", "addressLocality": "Madrid" },
+  "email": "mailto:riverabarrososergio@gmail.com",
+  "sameAs": ["https://github.com/Sergiorivbar", "https://www.linkedin.com/in/sergioriverabarroso"],
+  "knowsLanguage": ["es", "en"],
+  "alumniOf": { "@type": "EducationalOrganization", "name": "La Inmaculada Padres Escolapios" },
+  "knowsAbout": ["Java", "Spring Boot", "React", "TypeScript", "PostgreSQL", "Supabase", "Cloudflare"]
+}
+</script>
 </head>
 <body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
 
-  <!-- Barra de progreso de scroll -->
-  <div id="scroll-progress"></div>
+<header class="barra" id="barra">
+  <div class="barra__in">
+    <a class="marca" href="#inicio" aria-label="Sergio Rivera, inicio">
+      <span class="marca__sr" aria-hidden="true">SR</span><span class="marca__nom">Sergio Rivera</span>
+    </a>
+    <nav class="nav" id="nav" aria-label="Secciones">
+      <ol>
+        <li><a href="#ruta"><span class="nav__n">01</span>Ruta</a></li>
+        <li><a href="#fama36"><span class="nav__n">02</span>Fama 36</a></li>
+        <li><a href="#pokelab"><span class="nav__n">03</span>PokéLab</a></li>
+        <li><a href="#proyectos"><span class="nav__n">04</span>Proyectos</a></li>
+        <li><a href="#stack"><span class="nav__n">05</span>Stack</a></li>
+        <li><a href="#ia"><span class="nav__n">06</span>IA</a></li>
+        <li><a href="#contacto"><span class="nav__n">07</span>Contacto</a></li>
+      </ol>
+    </nav>
+    <a class="btn btn--acento barra__cv" href="cv/SergioRivera_CV_ES.pdf" download>Descargar CV</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menú</button>
+  </div>
+</header>
 
-  <!-- Aurora background -->
-  <div id="aurora">
-    <div class="au-blob au-1"></div>
-    <div class="au-blob au-2"></div>
-    <div class="au-blob au-3"></div>
-    <div class="au-blob au-4"></div>
-    <div class="au-streak au-s1"></div>
-    <div class="au-streak au-s2"></div>
-    <div class="au-streak au-s3"></div>
-  </div></canvas>
-
-  <!-- ══════════════ NAV ══════════════ -->
-  <nav id="navbar">
-    <div class="nav-logo">sergio<span>.dev</span></div>
-    <ul class="nav-links" id="nav-links">
-      <li><a href="#sobre-mi">Sobre mí</a></li>
-      <li><a href="#experiencia">Experiencia</a></li>
-      <li><a href="#educacion">Educación</a></li>
-      <li><a href="#stack">Stack</a></li>
-      <li><a href="#proyectos">Proyectos</a></li>
-      <li><a href="#contacto">Contacto</a></li>
-    </ul>
-    <button class="hamburger" id="hamburger" aria-label="Menú">
-      <span></span><span></span><span></span>
-    </button>
-  </nav>
-
-  <!-- ══════════════ HERO ══════════════ -->
-  <section id="hero">
-    <div class="grid-bg"></div>
-    <div class="hero-glow"></div>
-    <div class="orb orb-1"></div>
-    <div class="orb orb-2"></div>
-    <div class="orb orb-3"></div>
-
-    <div class="hero-content">
-      <div class="hero-text">
-        <div class="hero-badge">
-          <div class="dot"></div>
-          Disponible para nuevas oportunidades
-        </div>
-
-        <h1 class="hero-name">Sergio Rivera</h1>
-
-        <div class="hero-typed-wrap">
-          <span id="typed"></span><span class="cursor"></span>
-        </div>
-
-        <p class="hero-desc">
-          Desarrollador y técnico en sistemas y redes con experiencia real en entornos bancarios de alto nivel.
-        </p>
-
-        <div class="hero-cta">
-          <a href="#contacto" class="btn btn-primary">
-            <i class="fas fa-envelope"></i> Contactar
-          </a>
-          <a href="#experiencia" class="btn btn-outline">
-            <i class="fas fa-briefcase"></i> Ver experiencia
-          </a>
-          <a href="SergioRivera_CV_ES.pdf" download class="btn btn-cv">
-            <i class="fas fa-download"></i> CV (ES)
-          </a>
-          <a href="SergioRivera_CV_EN.pdf" download class="btn btn-cv">
-            <i class="fas fa-download"></i> CV (EN)
-          </a>
-        </div>
-      </div>
-
-      <div class="hero-photo-wrap">
-        <div class="hero-photo-ring">
-          <img src="foto.png" alt="Sergio Rivera" class="hero-photo" id="hero-img"
-               onerror="this.parentElement.classList.add('no-photo')" />
-          <div class="hero-photo-placeholder">
-            <i class="fas fa-user"></i>
-          </div>
-        </div>
-        <div class="hero-photo-glow"></div>
-      </div>
+<main id="contenido">
+<div class="mapa" id="inicio">
+  <!-- Capa del mapa: un solo canvas sticky para hero + ruta -->
+  <div class="lienzo" aria-hidden="true">
+    <canvas class="lienzo__gl" width="1" height="1"></canvas>
+    <div class="lienzo__velo"></div>
+    <div class="pines" id="pines"></div>
+    <svg class="guia" id="guia"><line x1="0" y1="0" x2="0" y2="0"/><circle r="3"/></svg>
+    <div class="marco">
+      <div class="marco__ejes marco__ejes--top"><span>A</span><span>B</span><span>C</span><span>D</span><span>E</span><span>F</span></div>
+      <div class="marco__ejes marco__ejes--izq"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></div>
+      <div class="marco__norte"><svg viewBox="0 0 24 40" width="16" height="27"><path d="M12 2 L20 30 L12 24 L4 30Z" fill="currentColor"/></svg><span>N</span></div>
     </div>
+  </div>
 
-    <div class="scroll-hint">
-      <div class="scroll-mouse"></div>
-      <span>SCROLL</span>
+  <section class="hero" aria-labelledby="h1">
+    <div class="hero__txt">
+      <p class="etq">Madrid · Inglés C1 · Carné B</p>
+      <h1 id="h1">
+        <span class="h1__nombre">Sergio Rivera</span>
+        <span class="h1__rol">Desarrollador Full Stack Junior<span class="sep"> · </span> <span class="h1__rol2">Java/Spring Boot + React</span></span>
+      </h1>
+      <p class="hero__lead">Java y Spring Boot en el backend, React y TypeScript en el frontend. Hoy, <strong>desarrollador web en Fama 36</strong>: migré y mantengo yo solo el portal B2B de GAEA Intermoda y llevo las campañas de Meta Ads y Google Ads de Four Seasons. Antes, <strong>prácticas de Java con Spring Boot en BNP Paribas</strong>.</p>
+      <div class="hero__stack">
+        <p class="etq etq--suave">Stack principal</p>
+        <ul class="chips" aria-label="Stack principal">
+          <li>Java 21</li><li>Spring Boot 3</li><li>React</li><li>TypeScript</li><li>PostgreSQL</li><li>Supabase</li><li>Cloudflare</li>
+        </ul>
+      </div>
+      <div class="hero__cta">
+        <a class="btn btn--acento" href="cv/SergioRivera_CV_ES.pdf" download><span aria-hidden="true">↓</span> Descargar CV</a>
+        <a class="btn btn--linea" href="#ruta">Ver la ruta</a>
+      </div>
+      <ul class="hero__links">
+        <li><a href="cv/SergioRivera_CV_EN.pdf" download hreflang="en">CV in English</a></li>
+        <li><a href="https://github.com/Sergiorivbar" rel="noopener">GitHub ↗</a></li>
+        <li><a href="https://www.linkedin.com/in/sergioriverabarroso" rel="noopener">LinkedIn ↗</a></li>
+        <li><a href="mailto:riverabarrososergio@gmail.com">riverabarrososergio@gmail.com</a></li>
+      </ul>
     </div>
+    <img class="hero__planta" src="assets/mapa.svg" alt="" width="1000" height="1000" loading="lazy" decoding="async">
+    <dl class="leyenda" aria-label="Leyenda del mapa">
+      <div><dt><i class="sim sim--hito"></i></dt><dd>Formación y prácticas</dd></div>
+      <div><dt><i class="sim sim--cima"></i></dt><dd>Cima · trabajo actual (Fama 36)</dd></div>
+      <div><dt><i class="sim sim--ruta"></i></dt><dd>Ruta · de 2022 a hoy</dd></div>
+    </dl>
   </section>
 
-  <!-- ══════════════ SOBRE MÍ ══════════════ -->
-  <div class="section-wrap" id="sobre-mi">
-    <div class="section-header reveal">
-      <span class="section-tag">// sobre mí</span>
-      <h2 class="section-title">¿Quién soy?</h2>
+  <section class="ruta" id="ruta" aria-labelledby="ruta-t">
+    <div class="ruta__cab">
+      <p class="etq"><span class="num">01</span> Experiencia y formación</p>
+      <h2 id="ruta-t" class="ruta__t">La ruta</h2>
+      <p class="ruta__intro">De Sistemas Microinformáticos a desarrollador web, parada a parada. Lo más reciente, arriba.</p>
     </div>
-    <div class="about-grid">
-      <div class="about-text reveal">
-        <p>
-          Soy <strong>desarrollador de aplicaciones multiplataforma</strong> y técnico en sistemas y redes,
-          con formación en <strong>DAM y SMR</strong>.
-        </p>
-        <p>
-          He adquirido experiencia real en entornos bancarios de alto nivel trabajando en el
-          <strong>equipo de Arquitectura de BNP Paribas</strong>, donde he manejado herramientas como
-          GIT, Bitbucket y SonarQube en proyectos Java mavenizados.
-        </p>
-        <p>
-          Busco incorporarme a un equipo técnico donde seguir creciendo y
-          <strong>aportar valor desde el primer día</strong>.
-        </p>
-        <div class="about-links">
-          <a href="mailto:riverabarrososergio@gmail.com" class="about-link">
-            <i class="fas fa-envelope"></i> riverabarrososergio@gmail.com
-          </a>
-          <a href="https://www.linkedin.com/in/sergioriverabarroso" target="_blank" rel="noopener" class="about-link">
-            <i class="fab fa-linkedin"></i> LinkedIn
-          </a>
-        </div>
+
+    <figure class="ruta__planta">
+      <div class="planta">
+        <img src="assets/mapa.svg" alt="Mapa de curvas de nivel con la ruta en naranja: SMR, Abai Technologies, DAM, BNP Paribas y, en la cima, Fama 36" width="1000" height="1000" loading="lazy" decoding="async">
+        <ol class="planta__pines" id="planta-pines" aria-hidden="true"></ol>
       </div>
-      <div class="about-stats reveal">
-        <div class="stat-card">
-          <div class="stat-number" data-target="4">0</div>
-          <div class="stat-suffix">+</div>
-          <div class="stat-label">Años de formación</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-number" data-target="3">0</div>
-          <div class="stat-suffix"></div>
-          <div class="stat-label">Experiencias profesionales</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-number" data-target="16">0</div>
-          <div class="stat-suffix">+</div>
-          <div class="stat-label">Tecnologías</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-number stat-b2">B2</div>
-          <div class="stat-suffix"></div>
-          <div class="stat-label">Nivel de inglés</div>
-        </div>
-      </div>
+      <figcaption class="etq etq--suave">Vista en planta · el naranja es el camino recorrido</figcaption>
+    </figure>
+
+    <ol class="fichas" reversed>
+      <li class="ficha ficha--cima" data-i="4">
+        <p class="ficha__cota"><span>05</span> Cima · trabajo actual · oct. 2026 – hoy</p>
+        <h3 class="ficha__t">Fama 36</h3>
+        <p class="ficha__rol">Desarrollador web</p>
+        <p>Portal B2B de GAEA Intermoda y tienda online de Four Seasons.</p>
+        <a class="ficha__ir" href="#fama36">Ver el trabajo actual ↓</a>
+      </li>
+      <li class="ficha" data-i="3">
+        <p class="ficha__cota"><span>04</span> Prácticas · mar. – jun. 2026</p>
+        <h3 class="ficha__t">BNP Paribas</h3>
+        <p class="ficha__rol">Prácticas de desarrollo Java (DAM)</p>
+        <p>Tester y refactorización de código Java con Spring Boot y Maven, con Pull Requests y revisiones en un equipo ágil. Una de las aplicaciones en las que trabajé llegó a producción.</p>
+        <p class="ficha__stack">Java · Spring Boot · Maven · Bitbucket · Jira · SonarQube · Jenkins</p>
+      </li>
+      <li class="ficha" data-i="2">
+        <p class="ficha__cota"><span>03</span> Formación · 2024 – 2026</p>
+        <h3 class="ficha__t">DAM</h3>
+        <p class="ficha__rol">Técnico Superior en Desarrollo de Aplicaciones Multiplataforma · La Inmaculada Padres Escolapios, Madrid</p>
+        <p>Java, Spring Boot, bases de datos, React, Angular y metodologías ágiles. Prácticas: BNP Paribas.</p>
+        <a class="ficha__ir" href="#pokelab">Proyecto final: PokéLab ↓</a>
+      </li>
+      <li class="ficha" data-i="1">
+        <p class="ficha__cota"><span>02</span> Prácticas · mar. – jun. 2024</p>
+        <h3 class="ficha__t">Abai Technologies</h3>
+        <p class="ficha__rol">Prácticas de SMR</p>
+        <p>Instalación y soporte de redes y sistemas Windows Server y Linux para clientes como Telefónica y BBVA.</p>
+      </li>
+      <li class="ficha" data-i="0">
+        <p class="ficha__cota"><span>01</span> Salida · formación · 2022 – 2024</p>
+        <h3 class="ficha__t">SMR</h3>
+        <p class="ficha__rol">Técnico en Sistemas Microinformáticos y Redes · La Inmaculada Padres Escolapios, Madrid</p>
+        <p>Redes, Linux, Windows Server y hardware.</p>
+      </li>
+    </ol>
+
+    <div class="perfil" aria-hidden="true">
+      <svg class="perfil__svg" id="perfil" viewBox="0 0 1000 120" preserveAspectRatio="none"></svg>
+      <div class="perfil__marcas" id="perfil-marcas"></div>
     </div>
-  </div>
+  </section>
+</div>
 
-  <!-- ══════════════ EXPERIENCIA ══════════════ -->
-  <div class="section-wrap" id="experiencia">
-    <div class="section-header reveal">
-      <span class="section-tag">// experiencia</span>
-      <h2 class="section-title">Experiencia Profesional</h2>
-    </div>
-    <div class="timeline">
+<section class="sec sec--fama" id="fama36" aria-labelledby="fama-t">
+  <div class="w">
+    <header class="sec__cab">
+      <p class="etq"><span class="num">02</span> Trabajo actual · oct. 2026 – hoy</p>
+      <h2 id="fama-t" class="sec__t">Fama 36</h2>
+      <p class="sec__sub">Desarrollador web: desarrollo, despliegue y campañas. Dos trabajos para clientes, sin enlaces ni capturas porque no son míos para enseñar.</p>
+    </header>
 
-      <div class="timeline-item reveal">
-        <div class="timeline-dot"></div>
-        <div class="tcard">
-          <div class="tcard-head">
-            <span class="tcard-company">El Corte Inglés</span>
-            <span class="tcard-period">Agosto 2026 — Actualidad</span>
-          </div>
-          <div class="tcard-role">Mozo de Almacén</div>
-          <p class="tcard-desc">
-            Compagino un puesto de logística con mis proyectos personales de desarrollo, aportando
-            organización, trabajo en equipo y capacidad de gestión bajo presión.
-          </p>
-          <div class="tags">
-            <span class="tag">Organización</span>
-            <span class="tag">Trabajo en equipo</span>
-            <span class="tag">Gestión bajo presión</span>
-          </div>
+    <div class="casos">
+      <article class="caso">
+        <p class="caso__ref">A · Portal B2B</p>
+        <h3 class="caso__t">GAEA Intermoda</h3>
+        <p class="caso__rol">Migración, mantenimiento y despliegue, en solitario</p>
+        <div class="caso__cifras">
+          <p><b class="cifra">59</b><span>commits (oct.–dic. 2026)</span></p>
+          <p><b class="cifra">9</b><span>Edge Functions de administración</span></p>
         </div>
-      </div>
+        <dl class="tabla">
+          <div><dt>Qué es</dt><dd>Portal B2B privado con el catálogo de un mayorista de moda, para sus tiendas clientes. Publicado y en uso.</dd></div>
+          <div><dt>Reto</dt><dd>El portal lo hizo una empresa externa y había que llevarlo al sistema de GAEA y mantenerlo: catálogo privado con stock por talla y fotos no públicas.</dd></div>
+          <div><dt>Qué hago</dt><dd>Migré el portal y desde entonces lo actualizo y mantengo yo solo. Administro Cloudflare (Pages, R2 y Workers), Supabase (usuarios y Edge Functions) y los despliegues.</dd></div>
+          <div class="ext"><dt>Cómo funciona</dt><dd>Cloudflare Pages sirve el front en React y TypeScript y publica en cada push a main. Supabase pone Auth, Postgres y las 9 Edge Functions (crear y borrar clientes, importación masiva, recomprimir imágenes…). Un Worker de Cloudflare comprueba el token de Supabase y el rol antes de dar acceso a las fotos en R2: solo las ven clientes con cuenta y solo los administradores suben o borran.</dd></div>
+          <div class="ext"><dt>Piezas</dt><dd>Acceso solo para clientes, panel de administración de cuentas, buscador por nombre y código con tests en Vitest, catálogo con stock por talla y lista de deseos.</dd></div>
+          <div><dt>Stack</dt><dd class="mono">React · TypeScript · Vite · Tailwind · shadcn/ui · Supabase · Cloudflare Pages, R2 y Workers · Vitest · Git/GitHub</dd></div>
+        </dl>
+        <p class="caso__pie">Repositorio privado de la empresa: no se puede enlazar.</p>
+      </article>
 
-      <div class="timeline-item reveal">
-        <div class="timeline-dot"></div>
-        <div class="tcard">
-          <div class="tcard-head">
-            <span class="tcard-company">BNP Paribas</span>
-            <span class="tcard-period">Marzo 2026 — Junio 2026</span>
-          </div>
-          <div class="tcard-role">Prácticas DAM — Equipo de Arquitectura</div>
-          <p class="tcard-desc">
-            Prácticas integrado en el equipo de Arquitectura de BNP Paribas. Gestioné control de versiones
-            y calidad de código sobre proyectos Java mavenizados en un entorno bancario corporativo,
-            participando en el análisis y soporte de la arquitectura de aplicaciones corporativas y
-            colaborando con equipos multidisciplinares mediante metodologías ágiles.
-          </p>
-          <div class="tags">
-            <span class="tag">Java</span>
-            <span class="tag">Maven</span>
-            <span class="tag">SonarQube</span>
-            <span class="tag">Bitbucket</span>
-            <span class="tag">Git</span>
-            <span class="tag">Jira</span>
-          </div>
+      <article class="caso">
+        <p class="caso__ref">B · Tienda online</p>
+        <h3 class="caso__t">Four Seasons</h3>
+        <p class="caso__rol">Desarrollo a medida y campañas</p>
+        <div class="caso__cifras caso__cifras--texto">
+          <p><b class="cifra cifra--txt">Meta Ads + Google Ads</b><span>llevo las campañas y las mido con las ventas reales</span></p>
         </div>
-      </div>
-
-      <div class="timeline-item reveal">
-        <div class="timeline-dot"></div>
-        <div class="tcard">
-          <div class="tcard-head">
-            <span class="tcard-company">Abai Technologies</span>
-            <span class="tcard-period">Marzo 2024 — Junio 2024</span>
-          </div>
-          <div class="tcard-role">Prácticas SMR — Técnico en Sistemas y Redes</div>
-          <p class="tcard-desc">
-            Prácticas en un grupo empresarial de telecomunicaciones con clientes como Telefónica y BBVA.
-            Instalé, configuré y di soporte a infraestructuras de red y sistemas informáticos
-            (Windows Server, Linux), diagnosticando y resolviendo incidencias de red y hardware.
-          </p>
-          <div class="tags">
-            <span class="tag">Redes</span>
-            <span class="tag">Windows Server</span>
-            <span class="tag">Linux</span>
-            <span class="tag">Soporte técnico</span>
-            <span class="tag">Telecomunicaciones</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="timeline-item reveal">
-        <div class="timeline-dot"></div>
-        <div class="tcard">
-          <div class="tcard-head">
-            <span class="tcard-company">Clementes Team</span>
-            <span class="tcard-period">—</span>
-          </div>
-          <div class="tcard-role">Vigilante de Seguridad</div>
-          <p class="tcard-desc">
-            Desempeño de funciones de vigilancia y control de accesos, desarrollando responsabilidad,
-            atención al detalle y capacidad de gestión bajo presión en entornos de alta exigencia.
-          </p>
-          <div class="tags">
-            <span class="tag">Responsabilidad</span>
-            <span class="tag">Atención al detalle</span>
-            <span class="tag">Gestión bajo presión</span>
-          </div>
-        </div>
-      </div>
-
+        <dl class="tabla">
+          <div><dt>Qué es</dt><dd>Tienda online de una marca de moda masculina en Squarespace 7.1, ampliada con código a medida. En producción.</dd></div>
+          <div><dt>Reto</dt><dd>Squarespace no deja tocar la plantilla, y hacían falta campañas, un feed de productos y funcionalidades a medida.</dd></div>
+          <div><dt>Qué hago</dt><dd>JavaScript y CSS inyectados para la página de Black Friday (productos por etiquetas y categorías), filtros, un recomendador y ajustes solo para móvil. Feed de Google Merchant Center con un script en Python a partir de las exportaciones de Squarespace. Llevo las campañas de Meta Ads y Google Ads y las mido cruzando cada plataforma con las ventas reales de Squarespace.</dd></div>
+          <div class="ext"><dt>Decisiones</dt><dd>Ampliar Squarespace con código inyectado en vez de migrar: la tienda ya funcionaba y el equipo la gestiona sin programar. La fuente de verdad son las ventas de Squarespace, no las conversiones de cada plataforma.</dd></div>
+          <div><dt>Stack</dt><dd class="mono">Squarespace 7.1 · JavaScript · CSS · Python · Google Merchant Center · Meta Ads · Google Ads</dd></div>
+        </dl>
+        <p class="caso__pie">Trabajo sobre una tienda en producción: sin enlaces ni capturas.</p>
+      </article>
     </div>
   </div>
+</section>
 
-  <!-- ══════════════ EDUCACIÓN ══════════════ -->
-  <div class="section-wrap" id="educacion">
-    <div class="section-header reveal">
-      <span class="section-tag">// educación</span>
-      <h2 class="section-title">Formación Académica</h2>
-    </div>
-    <div class="timeline">
+<section class="sec sec--poke" id="pokelab" aria-labelledby="poke-t">
+  <div class="w">
+    <header class="sec__cab">
+      <p class="etq"><span class="num">03</span> Proyecto final del DAM · 2026</p>
+      <h2 id="poke-t" class="sec__t">PokéLab</h2>
+      <p class="sec__sub">Pokédex de 1.025 especies, constructor de equipos, calculadora de daño, Pokédle diario y un chat con IA, en cuatro idiomas, conectada a mi propia API REST en Java.</p>
+    </header>
 
-      <div class="timeline-item reveal">
-        <div class="timeline-dot"></div>
-        <div class="tcard">
-          <div class="tcard-head">
-            <span class="tcard-company">La Inmaculada Padres Escolapios</span>
-            <span class="tcard-period">2024 — 2026</span>
-          </div>
-          <div class="tcard-role">DAM — Desarrollo de Aplicaciones Multiplataforma</div>
-          <p class="tcard-desc">
-            Ciclo formativo de grado superior orientado al desarrollo de aplicaciones multiplataforma,
-            abarcando Java, Spring Boot, bases de datos, desarrollo web con React y Angular,
-            y metodologías ágiles.
-          </p>
-          <div class="tags">
-            <span class="tag">Java</span>
-            <span class="tag">Spring Boot</span>
-            <span class="tag">React</span>
-            <span class="tag">Angular</span>
-            <span class="tag">SQL</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="timeline-item reveal">
-        <div class="timeline-dot"></div>
-        <div class="tcard">
-          <div class="tcard-head">
-            <span class="tcard-company">La Inmaculada Padres Escolapios</span>
-            <span class="tcard-period">2022 — 2024</span>
-          </div>
-          <div class="tcard-role">SMR — Sistemas Microinformáticos y Redes</div>
-          <p class="tcard-desc">
-            Ciclo formativo de grado medio especializado en instalación, configuración y mantenimiento
-            de sistemas informáticos y redes de comunicaciones.
-          </p>
-          <div class="tags">
-            <span class="tag">Redes</span>
-            <span class="tag">Linux</span>
-            <span class="tag">Windows Server</span>
-            <span class="tag">Hardware</span>
-          </div>
-        </div>
-      </div>
-
-    </div>
-  </div>
-
-  <!-- ══════════════ STACK ══════════════ -->
-  <div class="section-wrap" id="stack">
-    <div class="section-header reveal">
-      <span class="section-tag">// stack</span>
-      <h2 class="section-title">Tecnologías &amp; Herramientas</h2>
-    </div>
-
-    <div class="skills-grid">
-
-      <div class="skill-card reveal" style="--delay: 0ms">
-        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/java/java-original.svg" alt="Java" class="skill-img" />
-        <div class="skill-name">Java</div>
-        <div class="skill-bar"><div class="skill-fill" style="--pct: 85%"></div></div>
-      </div>
-
-      <div class="skill-card reveal" style="--delay: 60ms">
-        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg" alt="Python" class="skill-img" />
-        <div class="skill-name">Python</div>
-        <div class="skill-bar"><div class="skill-fill" style="--pct: 70%"></div></div>
-      </div>
-
-      <div class="skill-card reveal" style="--delay: 120ms">
-        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg" alt="React" class="skill-img" />
-        <div class="skill-name">React</div>
-        <div class="skill-bar"><div class="skill-fill" style="--pct: 75%"></div></div>
-      </div>
-
-      <div class="skill-card reveal" style="--delay: 180ms">
-        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/angularjs/angularjs-original.svg" alt="Angular" class="skill-img" />
-        <div class="skill-name">Angular</div>
-        <div class="skill-bar"><div class="skill-fill" style="--pct: 70%"></div></div>
-      </div>
-
-      <div class="skill-card reveal" style="--delay: 240ms">
-        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg" alt="JavaScript" class="skill-img" />
-        <div class="skill-name">JavaScript</div>
-        <div class="skill-bar"><div class="skill-fill" style="--pct: 78%"></div></div>
-      </div>
-
-      <div class="skill-card reveal" style="--delay: 300ms">
-        <div class="skill-img-dual">
-          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/html5/html5-original.svg" alt="HTML5" />
-          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/css3/css3-original.svg" alt="CSS3" />
-        </div>
-        <div class="skill-name">HTML / CSS</div>
-        <div class="skill-bar"><div class="skill-fill" style="--pct: 82%"></div></div>
-      </div>
-
-      <div class="skill-card reveal" style="--delay: 360ms">
-        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/spring/spring-original.svg" alt="Spring Boot" class="skill-img" />
-        <div class="skill-name">Spring Boot</div>
-        <div class="skill-bar"><div class="skill-fill" style="--pct: 72%"></div></div>
-      </div>
-
-      <div class="skill-card reveal" style="--delay: 420ms">
-        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mysql/mysql-original.svg" alt="SQL" class="skill-img" />
-        <div class="skill-name">SQL</div>
-        <div class="skill-bar"><div class="skill-fill" style="--pct: 75%"></div></div>
-      </div>
-
-      <div class="skill-card reveal" style="--delay: 480ms">
-        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/git/git-original.svg" alt="Git" class="skill-img" />
-        <div class="skill-name">Git &amp; GitHub</div>
-        <div class="skill-bar"><div class="skill-fill" style="--pct: 88%"></div></div>
-      </div>
-
-      <div class="skill-card reveal" style="--delay: 540ms">
-        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/bitbucket/bitbucket-original.svg" alt="Bitbucket" class="skill-img" />
-        <div class="skill-name">Bitbucket</div>
-        <div class="skill-bar"><div class="skill-fill" style="--pct: 80%"></div></div>
-      </div>
-
-      <div class="skill-card reveal" style="--delay: 600ms">
-        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/jira/jira-original.svg" alt="Jira" class="skill-img" />
-        <div class="skill-name">Jira</div>
-        <div class="skill-bar"><div class="skill-fill" style="--pct: 75%"></div></div>
-      </div>
-
-      <div class="skill-card reveal" style="--delay: 660ms">
-        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/postman/postman-original.svg" alt="Postman" class="skill-img" />
-        <div class="skill-name">Postman</div>
-        <div class="skill-bar"><div class="skill-fill" style="--pct: 78%"></div></div>
-      </div>
-
-      <div class="skill-card reveal" style="--delay: 720ms">
-        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/jenkins/jenkins-original.svg" alt="Jenkins" class="skill-img" />
-        <div class="skill-name">Jenkins</div>
-        <div class="skill-bar"><div class="skill-fill" style="--pct: 65%"></div></div>
-      </div>
-
-      <div class="skill-card reveal" style="--delay: 780ms">
-        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/sonarqube/sonarqube-original.svg" alt="SonarQube" class="skill-img" />
-        <div class="skill-name">SonarQube</div>
-        <div class="skill-bar"><div class="skill-fill" style="--pct: 75%"></div></div>
-      </div>
-
-      <div class="skill-card reveal" style="--delay: 840ms">
-        <div class="skill-img" style="display:flex;align-items:center;justify-content:center;font-size:2.2rem">🤖</div>
-        <div class="skill-name">IA Generativa</div>
-        <div class="skill-bar"><div class="skill-fill" style="--pct: 85%"></div></div>
-      </div>
-
-      <div class="skill-card reveal" style="--delay: 900ms">
-        <div class="skill-img" style="display:flex;align-items:center;justify-content:center;font-size:2.2rem">✨</div>
-        <div class="skill-name">Vibe Coding</div>
-        <div class="skill-bar"><div class="skill-fill" style="--pct: 90%"></div></div>
-      </div>
-
-    </div>
-
-    <!-- Habilidades blandas -->
-    <div class="soft-section">
-      <div class="section-header reveal" style="margin-bottom: 2rem;">
-        <span class="section-tag">// habilidades blandas</span>
-        <h3 class="soft-section-title">Habilidades Personales</h3>
-      </div>
-      <div class="soft-grid">
-        <div class="soft-item reveal"><i class="fas fa-users"></i> Trabajo en equipo</div>
-        <div class="soft-item reveal"><i class="fas fa-bolt"></i> Adaptación a entornos profesionales</div>
-        <div class="soft-item reveal"><i class="fas fa-brain"></i> Aprendizaje autónomo</div>
-        <div class="soft-item reveal"><i class="fas fa-car"></i> Carnet de conducir tipo B</div>
-        <div class="soft-item reveal"><i class="fas fa-robot"></i> IA generativa aplicada al desarrollo</div>
-        <div class="soft-item reveal"><i class="fas fa-wand-magic-sparkles"></i> Vibe Coding · GitHub Copilot · Cursor</div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ══════════════ IDIOMAS ══════════════ -->
-  <div class="section-wrap" id="idiomas">
-    <div class="section-header reveal">
-      <span class="section-tag">// idiomas</span>
-      <h2 class="section-title">Idiomas</h2>
-    </div>
-    <div class="lang-grid">
-      <div class="lang-card reveal">
-        <div class="lang-flag">
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 40" style="width:3.2rem;border-radius:4px;display:block">
-            <rect width="60" height="40" fill="#c60b1e"/>
-            <rect y="13" width="60" height="14" fill="#ffc400"/>
-          </svg>
-        </div>
-        <div class="lang-name">Español</div>
-        <div class="lang-level">Nativo · C2</div>
-        <div class="lang-stars">
-          <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
-          <i class="fas fa-star"></i><i class="fas fa-star"></i>
-        </div>
-      </div>
-      <div class="lang-card reveal">
-        <div class="lang-flag">
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 40" style="width:3.2rem;border-radius:4px;display:block">
-            <rect width="60" height="40" fill="#012169"/>
-            <path d="M0,0 L60,40 M60,0 L0,40" stroke="#fff" stroke-width="7"/>
-            <path d="M0,0 L60,40 M60,0 L0,40" stroke="#C8102E" stroke-width="4"/>
-            <path d="M30,0 V40 M0,20 H60" stroke="#fff" stroke-width="12"/>
-            <path d="M30,0 V40 M0,20 H60" stroke="#C8102E" stroke-width="7"/>
-          </svg>
-        </div>
-        <div class="lang-name">Inglés</div>
-        <div class="lang-level">B2 — Upper Intermediate</div>
-        <div class="lang-stars">
-          <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
-          <i class="fas fa-star"></i><i class="far fa-star"></i>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ══════════════ PROYECTOS ══════════════ -->
-  <div class="section-wrap" id="proyectos">
-    <div class="section-header reveal">
-      <span class="section-tag">// proyectos</span>
-      <h2 class="section-title">Proyectos</h2>
-      <p class="section-sub">Aplicaciones reales que he desarrollado desde cero.</p>
-    </div>
-
-    <!-- CodeGuard -->
-    <article class="proj reveal">
-
-      <!-- Mockup izquierda -->
-      <div class="proj-mockup">
-        <div class="browser-chrome">
-          <div class="browser-dots"><span></span><span></span><span></span></div>
-          <div class="browser-url"><i class="fas fa-lock" style="font-size:0.55rem;margin-right:4px;color:#28c840"></i>github.com/Sergiorivbar/CODEGUARD/pull/1</div>
-        </div>
-        <div class="browser-body">
-          <a href="https://github.com/Sergiorivbar/CODEGUARD/pull/1" target="_blank" rel="noopener" class="proj-preview-link">
-            <div class="cg-pr">
-              <div class="cg-pr-head">
-                <span class="cg-pr-title"><i class="fas fa-code-pull-request"></i> Add stats module</span>
-                <span class="cg-pr-badge">#1 open</span>
-              </div>
-              <div class="cg-diff">
-                <div class="cg-diff-line cg-diff-ctx">def average(nums):</div>
-                <div class="cg-diff-line cg-diff-del">-   return sum(nums) / len(nums)</div>
-                <div class="cg-diff-line cg-diff-add">+   return sum(nums) / len(nums) if nums else 0</div>
-              </div>
-              <div class="cg-comment">
-                <div class="cg-comment-head">
-                  <div class="cg-bot-avatar"><i class="fas fa-shield-halved"></i></div>
-                  <span class="cg-bot-name">codeguard-bot</span>
-                  <span class="cg-bot-tag">bot</span>
-                  <span class="cg-comment-time">ahora</span>
-                </div>
-                <div class="cg-comment-body">
-                  <div class="cg-comment-section"><strong>Resumen:</strong> añade una guarda para evitar <code>ZeroDivisionError</code> con listas vacías.</div>
-                  <div class="cg-comment-section"><strong>Bugs:</strong> ninguno detectado en este diff.</div>
-                  <div class="cg-comment-section"><strong>Sugerencias:</strong> añade un test que cubra el caso de lista vacía.</div>
-                </div>
-              </div>
-            </div>
-            <div class="proj-preview-overlay">
-              <span><i class="fas fa-external-link-alt"></i> Ver PR real</span>
-            </div>
-          </a>
-        </div>
-      </div>
-
-      <!-- Info derecha -->
-      <div class="proj-info">
-        <div class="proj-badges">
-          <span class="proj-status"><i class="fas fa-circle"></i> En producción</span>
-          <span class="proj-year">2026</span>
-        </div>
-        <h3 class="proj-title">CodeGuard</h3>
-        <p class="proj-desc">Bot de revisión de código con IA para Pull Requests, integrado directamente en GitHub Actions. En cada PR, un modelo de lenguaje analiza el diff y publica un comentario automático con un resumen del cambio, posibles bugs y sugerencias de estilo — sin depender de ningún servicio de pago.</p>
-        <ul class="proj-list">
-          <li><i class="fas fa-circle-dot"></i> Pipeline completo: GitHub Actions → diff → LLM → comentario en la PR</li>
-          <li><i class="fas fa-circle-dot"></i> Analiza el diff vía la API REST de GitHub</li>
-          <li><i class="fas fa-circle-dot"></i> Inferencia gratuita con Groq (modelo <code>openai/gpt-oss-120b</code>)</li>
-          <li><i class="fas fa-circle-dot"></i> Publica el review automáticamente con el token de Actions</li>
-          <li><i class="fas fa-circle-dot"></i> Tests locales con mocks de las llamadas HTTP</li>
-          <li><i class="fas fa-circle-dot"></i> Landing page propia desplegada en Vercel</li>
+    <div class="poke">
+      <figure class="poke__cap poke__cap--a">
+        <img src="assets/proyectos/pokelab-inicio-1440.webp" srcset="assets/proyectos/pokelab-inicio-720.webp 720w, assets/proyectos/pokelab-inicio-1440.webp 1440w" sizes="(max-width: 819px) 92vw, 58vw" width="1440" height="900" loading="lazy" decoding="async" alt="Página de inicio de PokéLab">
+        <figcaption>Inicio de la web publicada</figcaption>
+      </figure>
+      <div class="poke__datos">
+        <p class="poke__rol"><span class="etq etq--suave">Mi parte</span>Backend; frontend sobre una plantilla de Lovable.</p>
+        <ul class="cotas">
+          <li><b>15</b><span>endpoints REST</span></li>
+          <li><b>6</b><span>controladores</span></li>
+          <li><b>4</b><span>entidades JPA</span></li>
+          <li><b>7</b><span>migraciones Flyway</span></li>
         </ul>
-        <div class="proj-tech">
-          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg" title="Python" />
-          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/githubactions/githubactions-plain.svg" title="GitHub Actions" />
-          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/github/github-original.svg" title="GitHub API" />
-        </div>
-        <div class="proj-links">
-          <a href="https://codeguard-sergiorivbar.vercel.app" target="_blank" rel="noopener" class="btn btn-primary btn-sm"><i class="fas fa-external-link-alt"></i> Ver proyecto</a>
-          <a href="https://github.com/Sergiorivbar/CODEGUARD" target="_blank" rel="noopener" class="btn btn-ghost btn-sm"><i class="fab fa-github"></i> GitHub</a>
-        </div>
-      </div>
-    </article>
-
-
-    <!-- PokéLab -->
-    <article class="proj reveal">
-
-      <!-- Mockup izquierda -->
-      <div class="proj-mockup">
-        <div class="browser-chrome">
-          <div class="browser-dots"><span></span><span></span><span></span></div>
-          <div class="browser-url"><i class="fas fa-lock" style="font-size:0.55rem;margin-right:4px;color:#28c840"></i>sergiorivbar.github.io/Pokelab</div>
-        </div>
-        <div class="browser-body">
-          <a href="https://sergiorivbar.github.io/Pokelab" target="_blank" rel="noopener" class="proj-preview-link">
-            <img src="img/pokelab/tfg1.JPG" alt="PokéLab - Inicio" class="proj-preview-img" />
-            <div class="proj-preview-overlay">
-              <span><i class="fas fa-external-link-alt"></i> Ver en vivo</span>
-            </div>
-          </a>
-        </div>
-      </div>
-
-      <!-- Info derecha -->
-      <div class="proj-info">
-        <div class="proj-badges">
-          <span class="proj-status"><i class="fas fa-circle"></i> En producción</span>
-          <span class="proj-year">2025 – 2026</span>
-        </div>
-        <h3 class="proj-title">PokéLab</h3>
-        <p class="proj-desc">Plataforma web completa sobre el universo Pokémon con Pokédex avanzada de 1307 especímenes, constructor de equipos, calculadora de daño, Pokédle diario, catálogo de películas y series, y chat con IA.</p>
-        <ul class="proj-list">
-          <li><i class="fas fa-circle-dot"></i> Pokédex · 1307 pokémon con filtros</li>
-          <li><i class="fas fa-circle-dot"></i> Constructor de equipos y sinergias</li>
-          <li><i class="fas fa-circle-dot"></i> Calculadora de daño precisa</li>
-          <li><i class="fas fa-circle-dot"></i> Pokédle diario al estilo Wordle</li>
-          <li><i class="fas fa-circle-dot"></i> Chat IA: Dr. Slowpoke</li>
-          <li><i class="fas fa-circle-dot"></i> Auth + multiidioma (ES/EN)</li>
+        <p>Spring Security con JWT; servicios, repositorios y DTOs. Si pides el equipo de otro usuario, la API te dice 404. Ni lo confirma. Un test de integración con MockMvc: ampliar las pruebas es lo siguiente.</p>
+        <p class="aviso"><b>Estado:</b> la web está publicada (solo el front). En la web publicada, las cuentas, los equipos y el chat necesitan la API, que aún no está desplegada. En local funciona todo.</p>
+        <ul class="enlaces">
+          <li><a href="https://sergiorivbar.github.io/Pokelab" rel="noopener">Ver la web ↗</a></li>
+          <li><a href="https://github.com/Sergiorivbar/Pokelab" rel="noopener">Código ↗</a></li>
+          <li><a href="https://github.com/Sergiorivbar/Pokelab/tree/main/pokedex-api" rel="noopener">Carpeta de la API ↗</a></li>
         </ul>
-        <div class="proj-tech">
-          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg" title="React" />
-          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg" title="JavaScript" />
-          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/css3/css3-original.svg" title="CSS3" />
-          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/html5/html5-original.svg" title="HTML5" />
-        </div>
-        <div class="proj-links">
-          <a href="https://sergiorivbar.github.io/Pokelab" target="_blank" rel="noopener" class="btn btn-primary btn-sm"><i class="fas fa-external-link-alt"></i> Ver proyecto</a>
-          <a href="https://github.com/Sergiorivbar/Pokelab" target="_blank" rel="noopener" class="btn btn-ghost btn-sm"><i class="fab fa-github"></i> GitHub</a>
-        </div>
       </div>
-    </article>
-
-
-    <!-- ZoneFlow -->
-    <article class="proj reveal">
-
-      <!-- Mockup izquierda -->
-      <div class="proj-mockup">
-        <div class="win-chrome">
-          <div class="win-title">
-            <i class="fas fa-th-large" style="font-size:0.65rem;color:rgba(99,102,241,0.8)"></i>
-            ZoneFlow
-          </div>
-          <div class="win-controls">
-            <span class="wc-min"><i class="fas fa-minus"></i></span>
-            <span class="wc-max"><i class="far fa-square"></i></span>
-            <span class="wc-close"><i class="fas fa-times"></i></span>
-          </div>
-        </div>
-        <div class="browser-body">
-          <a href="https://sergiorivbar.github.io/zoneflow/" target="_blank" rel="noopener" class="proj-preview-link">
-            <div class="zf-desktop">
-              <div class="zf-toolbar">
-                <div class="zf-tb-item zf-tb-active"><i class="fas fa-plus"></i> Nueva zona</div>
-                <div class="zf-tb-item"><i class="fas fa-layer-group"></i> Layouts</div>
-                <div class="zf-tb-item"><i class="fas fa-bookmark"></i> Perfiles</div>
-                <div class="zf-spacer"></div>
-                <div class="zf-tb-badge">4 zonas activas</div>
-              </div>
-              <div class="zf-canvas">
-                <div class="zf-zone zf-z1">
-                  <span class="zf-zone-name">Zona 1</span>
-                  <span class="zf-zone-label">Main · 1920×1080</span>
-                  <div class="zf-widget">🕐 12:34</div>
-                </div>
-                <div class="zf-zone zf-z2">
-                  <span class="zf-zone-name">Zona 2</span>
-                  <span class="zf-zone-label">Terminal</span>
-                </div>
-                <div class="zf-zone zf-z3">
-                  <span class="zf-zone-name">Zona 3</span>
-                  <span class="zf-zone-label">Browser</span>
-                </div>
-                <div class="zf-zone zf-z4">
-                  <span class="zf-zone-name">Zona 4</span>
-                  <span class="zf-zone-label">Notes</span>
-                  <div class="zf-widget">📋 3 tareas</div>
-                </div>
-              </div>
-              <div class="zf-statusbar">
-                <span class="zf-status-item"><i class="fas fa-circle" style="color:#10b981;font-size:0.35rem"></i> v0.1 activo</span>
-                <span class="zf-status-item">Windows · DPI 100%</span>
-                <span class="zf-status-item"><i class="fas fa-desktop"></i> 1 monitor</span>
-              </div>
-            </div>
-            <div class="proj-preview-overlay">
-              <span><i class="fas fa-external-link-alt"></i> Ver en vivo</span>
-            </div>
-          </a>
-        </div>
-      </div>
-
-      <!-- Info derecha -->
-      <div class="proj-info">
-        <div class="proj-badges">
-          <span class="proj-status"><i class="fas fa-circle"></i> En producción</span>
-          <span class="proj-year">2025</span>
-        </div>
-        <h3 class="proj-title">ZoneFlow</h3>
-        <p class="proj-desc">App de escritorio para Windows que divide la pantalla en zonas personalizables, asigna fondos y vídeos por zona con filtros visuales, y muestra widgets en tiempo real como reloj, tareas o panel del sistema.</p>
-        <ul class="proj-list">
-          <li><i class="fas fa-circle-dot"></i> Zonas personalizables: crear, arrastrar y redimensionar</li>
-          <li><i class="fas fa-circle-dot"></i> Fondos y vídeos por zona con opacidad y desenfoque</li>
-          <li><i class="fas fa-circle-dot"></i> Widgets en tiempo real: reloj, tareas, panel del sistema</li>
-          <li><i class="fas fa-circle-dot"></i> Multi-monitor y DPI aware</li>
-          <li><i class="fas fa-circle-dot"></i> Perfiles guardados y layouts predefinidos</li>
-          <li><i class="fas fa-circle-dot"></i> Snap de ventanas y bandeja del sistema</li>
-        </ul>
-        <div class="proj-tech">
-          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg" title="React 19" />
-          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/typescript/typescript-original.svg" title="TypeScript" />
-          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/rust/rust-original.svg" title="Rust" />
-          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/tailwindcss/tailwindcss-original.svg" title="Tailwind v4" />
-        </div>
-        <div class="proj-links">
-          <a href="https://sergiorivbar.github.io/zoneflow/" target="_blank" rel="noopener" class="btn btn-primary btn-sm"><i class="fas fa-external-link-alt"></i> Ver proyecto</a>
-          <a href="https://github.com/Sergiorivbar/zoneflow" target="_blank" rel="noopener" class="btn btn-ghost btn-sm"><i class="fab fa-github"></i> GitHub</a>
-        </div>
-      </div>
-    </article>
-
-  </div>
-
-  <!-- ══════════════ CONTACTO ══════════════ -->
-  <div class="section-wrap" id="contacto">
-    <div class="section-header reveal">
-      <span class="section-tag">// contacto</span>
-      <h2 class="section-title">¿Hablamos?</h2>
-      <p class="section-sub">Estoy abierto a nuevas oportunidades. No dudes en contactarme.</p>
     </div>
-    <div class="contact-grid">
-      <a href="mailto:riverabarrososergio@gmail.com" class="contact-card reveal" data-type="email">
-        <div class="contact-icon-wrap">
-          <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+
+    <div class="poke__bajo">
+      <div class="endpoints">
+        <p class="etq etq--suave">Endpoints · /api</p>
+        <table>
+          <caption class="sr">Endpoints de la API de PokéLab</caption>
+          <thead><tr><th scope="col">Método</th><th scope="col">Ruta</th><th scope="col">Acceso</th></tr></thead>
+          <tbody>
+            <tr><td>POST</td><td>/auth/register</td><td>público · 201 + token</td></tr>
+            <tr><td>POST</td><td>/auth/login</td><td>público</td></tr>
+            <tr><td>GET · POST</td><td>/teams</td><td>JWT · máx. 6 miembros</td></tr>
+            <tr><td>GET · PUT · DELETE</td><td>/teams/{id}</td><td>JWT · DELETE 204</td></tr>
+            <tr><td>POST</td><td>/slowpoke/chat</td><td>público</td></tr>
+            <tr><td>GET · DELETE</td><td>/slowpoke/history</td><td>JWT</td></tr>
+            <tr><td>GET · PUT</td><td>/profile</td><td>JWT</td></tr>
+            <tr><td>GET</td><td>/pokedle/stats</td><td>JWT</td></tr>
+            <tr><td>POST</td><td>/pokedle/result</td><td>JWT</td></tr>
+            <tr><td>POST</td><td>/calculator/damage</td><td>JWT</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <figure class="poke__cap">
+        <img src="assets/proyectos/pokelab-pokedex-960.webp" srcset="assets/proyectos/pokelab-pokedex-480.webp 480w, assets/proyectos/pokelab-pokedex-960.webp 960w" sizes="(max-width: 819px) 92vw, 30vw" width="960" height="600" loading="lazy" decoding="async" alt="Pokédex de PokéLab con la lista de especies">
+        <figcaption>Pokédex</figcaption>
+      </figure>
+      <figure class="poke__cap">
+        <img src="assets/proyectos/pokelab-calculadora-960.webp" srcset="assets/proyectos/pokelab-calculadora-480.webp 480w, assets/proyectos/pokelab-calculadora-960.webp 960w" sizes="(max-width: 819px) 92vw, 30vw" width="960" height="600" loading="lazy" decoding="async" alt="Calculadora de daño de PokéLab">
+        <figcaption>Calculadora de daño</figcaption>
+      </figure>
+    </div>
+    <p class="mono poke__stack">Java 21 · Spring Boot 3.3 · Spring Security · Bean Validation · JWT · Spring Data JPA · Flyway · H2 · PostgreSQL (perfil listo) · Maven · Postman · JUnit 5 · MockMvc · MCP · React 18 · TypeScript · Vite · Tailwind · GitHub Pages con GitHub Actions</p>
+  </div>
+</section>
+
+<section class="sec" id="proyectos" aria-labelledby="proy-t">
+  <div class="w">
+    <header class="sec__cab">
+      <p class="etq"><span class="num">04</span> Proyectos personales</p>
+      <h2 id="proy-t" class="sec__t">Otros proyectos</h2>
+    </header>
+    <div class="proys">
+      <article class="proy">
+        <figure class="proy__cap"><img src="assets/proyectos/codeguard-pr-890.webp" srcset="assets/proyectos/codeguard-pr-480.webp 480w, assets/proyectos/codeguard-pr-890.webp 890w" sizes="(max-width: 819px) 92vw, 44vw" width="890" height="500" loading="lazy" decoding="async" alt="Comentario del bot de CodeGuard en la PR #1 de GitHub"><figcaption>Captura real · comentario del bot en la PR #1</figcaption></figure>
+        <div class="proy__txt">
+          <p class="etq etq--suave">Personal · publicado</p>
+          <h3 class="proy__t">CodeGuard</h3>
+          <p>Revisor de Pull Requests con IA: una GitHub Action en Python toma el diff del PR, lo pasa a gpt-oss-120b en Groq y publica la revisión como comentario en el PR. Los tests usan mocks para no depender de la API.</p>
+          <p class="mono">Python · GitHub Actions · API de GitHub · Groq</p>
+          <ul class="enlaces">
+            <li><a href="https://codeguard-sergiorivbar.vercel.app" rel="noopener">Web ↗</a></li>
+            <li><a href="https://github.com/Sergiorivbar/CODEGUARD" rel="noopener">Código ↗</a></li>
+            <li><a href="https://github.com/Sergiorivbar/CODEGUARD/pull/1" rel="noopener">PR de ejemplo ↗</a></li>
+          </ul>
         </div>
-        <div class="contact-label">Email</div>
-        <div class="contact-value">riverabarrososergio<br>@gmail.com</div>
-        <span class="contact-cta">Enviar correo <i class="fas fa-arrow-right"></i></span>
-      </a>
-      <a href="tel:+34640710834" class="contact-card reveal" data-type="phone">
-        <div class="contact-icon-wrap">
-          <div class="contact-icon"><i class="fas fa-phone"></i></div>
+      </article>
+      <article class="proy proy--inv">
+        <figure class="proy__cap"><img src="assets/proyectos/zoneflow-web-960.webp" srcset="assets/proyectos/zoneflow-web-480.webp 480w, assets/proyectos/zoneflow-web-960.webp 960w" sizes="(max-width: 819px) 92vw, 44vw" width="960" height="667" loading="lazy" decoding="async" alt="Web de ZoneFlow con la pantalla dividida en zonas"><figcaption>Captura real · sergiorivbar.github.io/zoneflow</figcaption></figure>
+        <div class="proy__txt">
+          <p class="etq etq--suave">Personal · publicado</p>
+          <h3 class="proy__t">ZoneFlow</h3>
+          <p>App de escritorio para Windows que divide la pantalla en zonas y pone en cada una un fondo, un vídeo o un widget. Interfaz en React 19, parte nativa en Rust.</p>
+          <p class="mono">React 19 · TypeScript · Rust · Tailwind v4</p>
+          <ul class="enlaces">
+            <li><a href="https://sergiorivbar.github.io/zoneflow/" rel="noopener">Web ↗</a></li>
+            <li><a href="https://github.com/Sergiorivbar/zoneflow" rel="noopener">Código ↗</a></li>
+          </ul>
         </div>
-        <div class="contact-label">Teléfono</div>
-        <div class="contact-value">+34 640 710 834</div>
-        <span class="contact-cta">Llamar <i class="fas fa-arrow-right"></i></span>
-      </a>
-      <a href="https://www.linkedin.com/in/sergioriverabarroso" target="_blank" rel="noopener" class="contact-card reveal" data-type="linkedin">
-        <div class="contact-icon-wrap">
-          <div class="contact-icon"><i class="fab fa-linkedin"></i></div>
+      </article>
+    </div>
+    <p class="mas">Más repositorios en <a href="https://github.com/Sergiorivbar" rel="noopener">github.com/Sergiorivbar ↗</a></p>
+  </div>
+</section>
+
+<section class="sec sec--stack" id="stack" aria-labelledby="stack-t">
+  <div class="w">
+    <header class="sec__cab">
+      <p class="etq"><span class="num">05</span> Leyenda técnica · 22 tecnologías</p>
+      <h2 id="stack-t" class="sec__t">Stack</h2>
+      <dl class="niveles" aria-label="Niveles">
+        <div><dt><i class="nv nv--diario"></i></dt><dd>Uso diario</dd></div>
+        <div><dt><i class="nv nv--proy"></i></dt><dd>En proyectos</dd></div>
+        <div><dt><i class="nv nv--trabajo"></i></dt><dd>En el trabajo</dd></div>
+        <div><dt><i class="nv nv--bases"></i></dt><dd>Bases</dd></div>
+      </dl>
+    </header>
+    <div class="stack-bloque">
+      <div class="indice">
+        <div class="familia">
+          <h3 class="familia__t"><span class="familia__n">01</span>Backend<span class="familia__c">4</span></h3>
+          <ul>
+            <li class="tec"><span class="tec__nom">Java</span><span class="tec__nv" data-nv="proy">En proyectos</span><span class="tec__donde">BNP Paribas · PokéLab · DAM</span></li>
+            <li class="tec"><span class="tec__nom">Spring Boot</span><span class="tec__nv" data-nv="proy">En proyectos</span><span class="tec__donde">BNP Paribas · PokéLab</span></li>
+            <li class="tec"><span class="tec__nom">JPA e Hibernate</span><span class="tec__nv" data-nv="proy">En proyectos</span><span class="tec__donde">PokéLab (Spring Data JPA) · DAM</span></li>
+            <li class="tec"><span class="tec__nom">Rust</span><span class="tec__nv" data-nv="bases">Bases</span><span class="tec__donde">ZoneFlow</span></li>
+          </ul>
         </div>
-        <div class="contact-label">LinkedIn</div>
-        <div class="contact-value">sergioriverabarroso</div>
-        <span class="contact-cta">Ver perfil <i class="fas fa-arrow-right"></i></span>
-      </a>
+        <div class="familia">
+          <h3 class="familia__t"><span class="familia__n">02</span>Datos<span class="familia__c">3</span></h3>
+          <ul>
+            <li class="tec"><span class="tec__nom">SQL y PostgreSQL</span><span class="tec__nv" data-nv="diario">Uso diario</span><span class="tec__donde">Fama 36 (GAEA Intermoda) · PokéLab · DAM</span></li>
+            <li class="tec"><span class="tec__nom">Supabase</span><span class="tec__nv" data-nv="diario">Uso diario</span><span class="tec__donde">Fama 36 (GAEA Intermoda)</span></li>
+            <li class="tec"><span class="tec__nom">Python</span><span class="tec__nv" data-nv="proy">En proyectos</span><span class="tec__donde">Fama 36 (Four Seasons) · CodeGuard</span></li>
+          </ul>
+        </div>
+        <div class="familia">
+          <h3 class="familia__t"><span class="familia__n">03</span>Calidad y equipo<span class="familia__c">5</span></h3>
+          <ul>
+            <li class="tec"><span class="tec__nom">Git, GitHub y Pull Requests</span><span class="tec__nv" data-nv="diario">Uso diario</span><span class="tec__donde">Fama 36 (GAEA Intermoda) · BNP Paribas · CodeGuard</span></li>
+            <li class="tec"><span class="tec__nom">GitHub Actions</span><span class="tec__nv" data-nv="proy">En proyectos</span><span class="tec__donde">CodeGuard · PokéLab</span></li>
+            <li class="tec"><span class="tec__nom">SonarQube</span><span class="tec__nv" data-nv="proy">En proyectos</span><span class="tec__donde">BNP Paribas</span></li>
+            <li class="tec"><span class="tec__nom">Jira y trabajo ágil</span><span class="tec__nv" data-nv="proy">En proyectos</span><span class="tec__donde">BNP Paribas · DAM</span></li>
+            <li class="tec"><span class="tec__nom">Pruebas y testing</span><span class="tec__nv" data-nv="proy">En proyectos</span><span class="tec__donde">BNP Paribas · Fama 36 (GAEA Intermoda) · PokéLab · CodeGuard</span></li>
+          </ul>
+        </div>
+        <div class="familia">
+          <h3 class="familia__t"><span class="familia__n">04</span>Frontend<span class="familia__c">5</span></h3>
+          <ul>
+            <li class="tec"><span class="tec__nom">React</span><span class="tec__nv" data-nv="diario">Uso diario</span><span class="tec__donde">Fama 36 (GAEA Intermoda) · PokéLab · ZoneFlow</span></li>
+            <li class="tec"><span class="tec__nom">TypeScript</span><span class="tec__nv" data-nv="diario">Uso diario</span><span class="tec__donde">Fama 36 (GAEA Intermoda) · PokéLab · ZoneFlow</span></li>
+            <li class="tec"><span class="tec__nom">Tailwind CSS</span><span class="tec__nv" data-nv="diario">Uso diario</span><span class="tec__donde">Fama 36 (GAEA Intermoda) · PokéLab · ZoneFlow</span></li>
+            <li class="tec"><span class="tec__nom">HTML, CSS y JavaScript</span><span class="tec__nv" data-nv="diario">Uso diario</span><span class="tec__donde">Fama 36 (Four Seasons) · DAM</span></li>
+            <li class="tec"><span class="tec__nom">Angular</span><span class="tec__nv" data-nv="bases">Bases</span><span class="tec__donde">DAM</span></li>
+          </ul>
+        </div>
+        <div class="familia">
+          <h3 class="familia__t"><span class="familia__n">05</span>Despliegue y sistemas<span class="familia__c">2</span></h3>
+          <ul>
+            <li class="tec"><span class="tec__nom">Cloudflare: Pages, R2 y Workers</span><span class="tec__nv" data-nv="diario">Uso diario</span><span class="tec__donde">Fama 36 (GAEA Intermoda)</span></li>
+            <li class="tec"><span class="tec__nom">Linux, Windows Server y redes</span><span class="tec__nv" data-nv="proy">En proyectos</span><span class="tec__donde">Abai Technologies · SMR</span></li>
+          </ul>
+        </div>
+        <div class="familia">
+          <h3 class="familia__t"><span class="familia__n">06</span>IA<span class="familia__c">1</span></h3>
+          <ul>
+            <li class="tec"><span class="tec__nom">IA: LLMs y agentes</span><span class="tec__nv" data-nv="diario">Uso diario</span><span class="tec__donde">CodeGuard · PokéLab · BNP Paribas</span></li>
+          </ul>
+        </div>
+        <div class="familia">
+          <h3 class="familia__t"><span class="familia__n">07</span>Web y marketing digital<span class="familia__c">2</span></h3>
+          <ul>
+            <li class="tec"><span class="tec__nom">Squarespace</span><span class="tec__nv" data-nv="trabajo">En el trabajo</span><span class="tec__donde">Fama 36 (Four Seasons)</span></li>
+            <li class="tec"><span class="tec__nom">Meta Ads, Google Ads y Merchant Center</span><span class="tec__nv" data-nv="trabajo">En el trabajo</span><span class="tec__donde">Fama 36 (Four Seasons)</span></li>
+          </ul>
+        </div>
+      </div>
+      <aside class="ats" aria-labelledby="ats-t">
+        <h3 id="ats-t" class="etq">Lista completa en texto (ATS)</h3>
+        <dl>
+          <dt>Backend</dt><dd>Java 21, Spring Boot 3, API REST, Spring Security, JWT, Spring Data JPA / Hibernate, Bean Validation, Maven, Postman</dd>
+          <dt>Datos</dt><dd>SQL, PostgreSQL, H2, Flyway, Supabase</dd>
+          <dt>Calidad y equipo</dt><dd>Git, GitHub, Pull Requests y revisiones, Bitbucket, SonarQube, Jira, Jenkins, JUnit 5, MockMvc, Vitest, GitHub Actions, CI/CD, metodologías ágiles</dd>
+          <dt>Frontend</dt><dd>React, TypeScript, JavaScript, Vite, Angular, Tailwind CSS, shadcn/ui, HTML y CSS</dd>
+          <dt>Despliegue y sistemas</dt><dd>Cloudflare Pages, R2 y Workers, Supabase (usuarios y Edge Functions), GitHub Pages, Linux, Windows Server, redes</dd>
+          <dt>IA</dt><dd>LLMs por API, Groq, Gemini, OpenRouter, Claude, agentes y subagentes, MCP, Claude Code, GitHub Copilot, Cursor, prompting</dd>
+          <dt>Web y marketing digital</dt><dd>Squarespace 7.1, JavaScript y CSS inyectados, Meta Ads, Google Ads, Google Merchant Center</dd>
+          <dt>Otros</dt><dd>Python, Rust, Capacitor, Electron, MapLibre GL</dd>
+          <dt>Idiomas</dt><dd>Español nativo, inglés C1</dd>
+        </dl>
+      </aside>
     </div>
   </div>
+</section>
 
-  <!-- ══════════════ FOOTER ══════════════ -->
-  <footer>
-    <p>Diseñado &amp; construido por <span>Sergio Rivera</span> · <span>2026</span></p>
-    <p class="footer-stack">HTML · CSS · JavaScript</p>
-  </footer>
+<section class="sec sec--ia" id="ia" aria-labelledby="ia-t">
+  <div class="w">
+    <header class="sec__cab">
+      <p class="etq"><span class="num">06</span> Lo construido, no lo prometido</p>
+      <h2 id="ia-t" class="sec__t">IA</h2>
+      <p class="sec__sub">LLMs dentro de mis proyectos: un chat con varios proveedores en un backend Java (funciona con la API en local) y un revisor automático de Pull Requests publicado.</p>
+    </header>
+    <ol class="ia">
+      <li class="ia__it">
+        <p class="ia__n">a</p>
+        <h3>PokéLab · chat «Dr. Slowpoke»</h3>
+        <p class="cadena mono" aria-label="Orden de proveedores: Groq, Gemini, OpenRouter y respuestas offline"><span>Groq</span><span>Gemini</span><span>OpenRouter</span><span>offline</span></p>
+        <p>En el backend Java prueba un proveedor tras otro y, si fallan los tres, responde offline. System prompt limitado a Pokémon, responde en los cuatro idiomas de la web, guarda el historial en base de datos y se lo devuelve al modelo como contexto. Claves en variables de entorno. <span class="mono">POST /api/slowpoke/chat</span>. Funciona con la API en local.</p>
+      </li>
+      <li class="ia__it">
+        <p class="ia__n">b</p>
+        <h3>CodeGuard · revisión de PRs</h3>
+        <p>GitHub Action en Python que lee el diff de cada PR, pide la revisión a gpt-oss-120b en Groq y la publica como comentario. Tests con mocks.</p>
+      </li>
+      <li class="ia__it">
+        <p class="ia__n">c</p>
+        <h3>BNP Paribas · con criterio</h3>
+        <p>Usé el asistente LLM corporativo de BNP Paribas en el día a día del equipo y aprendí a usarlo con criterio: qué consultarle, cómo contrastar sus respuestas y qué conocimiento merecía interiorizar.</p>
+      </li>
+      <li class="ia__it">
+        <p class="ia__n">d</p>
+        <h3>Día a día</h3>
+        <p>Programo con Claude Code, GitHub Copilot y Cursor, y uso agentes para investigar, programar y probar. Reviso todo lo que se sube.</p>
+      </li>
+    </ol>
+  </div>
+</section>
 
-  <!-- Botón volver arriba -->
-  <button id="back-to-top" aria-label="Volver arriba">
-    <i class="fas fa-chevron-up"></i>
-  </button>
+<section class="sec sec--contacto" id="contacto" aria-labelledby="contacto-t">
+  <div class="w">
+    <p class="etq"><span class="num">07</span> Contacto</p>
+    <h2 id="contacto-t" class="contacto__t">Escríbeme.</h2>
+    <p class="contacto__txt">Si quieres hablar de Java, React o de alguno de mis proyectos, escríbeme y te respondo.</p>
+    <a class="contacto__mail" href="mailto:riverabarrososergio@gmail.com">riverabarrososergio<wbr>@gmail.com</a>
+    <div class="hero__cta">
+      <a class="btn btn--acento" href="cv/SergioRivera_CV_ES.pdf" download><span aria-hidden="true">↓</span> Descargar CV</a>
+      <a class="btn btn--linea" href="cv/SergioRivera_CV_EN.pdf" download hreflang="en">CV in English</a>
+    </div>
+    <ul class="hero__links">
+      <li><a href="https://github.com/Sergiorivbar" rel="noopener">GitHub ↗</a></li>
+      <li><a href="https://www.linkedin.com/in/sergioriverabarroso" rel="noopener">LinkedIn ↗</a></li>
+    </ul>
+    <p class="contacto__nota">Respondo por email. El CV está en español y en inglés.</p>
+  </div>
+</section>
+</main>
 
-  <!-- ══════════════ JS ══════════════ -->
-  <script>
+<footer class="pie">
+  <div class="w pie__in">
+    <p>© 2026 Sergio Rivera · Madrid</p>
+    <div class="escala" aria-hidden="true"><span></span><span></span><span></span><span></span><em>0</em><em>1 año</em></div>
+    <p>Mapa generado con three.js: un plano y unos pocos shaders. El relieve es inventado; la ruta, no.</p>
+  </div>
+</footer>
 
-
-    /* ── Typing effect ── */
-    const phrases = [
-      'Desarrollador de Aplicaciones',
-      'Técnico en Sistemas y Redes',
-      'Backend Developer · Java & Spring',
-      'Full Stack Developer · React & Spring Boot',
-    ];
-    let pi = 0, ci = 0, deleting = false;
-    const typedEl = document.getElementById('typed');
-    function type() {
-      const cur = phrases[pi];
-      if (deleting) {
-        typedEl.textContent = cur.slice(0, ci--);
-        if (ci < 0) { deleting = false; pi = (pi + 1) % phrases.length; setTimeout(type, 450); return; }
-      } else {
-        typedEl.textContent = cur.slice(0, ci++);
-        if (ci > cur.length) { deleting = true; setTimeout(type, 2200); return; }
-      }
-      setTimeout(type, deleting ? 45 : 75);
-    }
-    type();
-
-    /* ── Scroll progress bar ── */
-    const progressBar = document.getElementById('scroll-progress');
-    window.addEventListener('scroll', () => {
-      const pct = (scrollY / (document.documentElement.scrollHeight - innerHeight)) * 100;
-      progressBar.style.width = pct + '%';
-    });
-
-    /* ── Navbar scroll ── */
-    const nav = document.getElementById('navbar');
-    window.addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 60));
-
-    /* ── Hamburger ── */
-    const hamburger = document.getElementById('hamburger');
-    const navLinks  = document.getElementById('nav-links');
-    hamburger.addEventListener('click', () => {
-      hamburger.classList.toggle('open');
-      navLinks.classList.toggle('open');
-    });
-    navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
-      hamburger.classList.remove('open');
-      navLinks.classList.remove('open');
-    }));
-
-    /* ── Scroll reveal ── */
-    const observer = new IntersectionObserver(
-      entries => entries.forEach(e => {
-        if (e.isIntersecting) {
-          const delay = e.target.style.getPropertyValue('--delay') || '0ms';
-          e.target.style.transitionDelay = delay;
-          e.target.classList.add('visible');
-        }
-      }),
-      { threshold: 0.1 }
-    );
-    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
-
-    /* ── Counter animation ── */
-    const counterObserver = new IntersectionObserver(entries => {
-      entries.forEach(e => {
-        if (!e.isIntersecting) return;
-        const el = e.target;
-        const target = parseInt(el.dataset.target);
-        if (isNaN(target)) return;
-        let current = 0;
-        const step = target / 40;
-        const interval = setInterval(() => {
-          current = Math.min(current + step, target);
-          el.textContent = Math.floor(current);
-          if (current >= target) clearInterval(interval);
-        }, 35);
-        counterObserver.unobserve(el);
-      });
-    }, { threshold: 0.5 });
-    document.querySelectorAll('.stat-number[data-target]').forEach(el => counterObserver.observe(el));
-
-    /* ── Skill bar animation ── */
-    const skillObserver = new IntersectionObserver(entries => {
-      entries.forEach(e => {
-        if (e.isIntersecting) {
-          e.target.querySelectorAll('.skill-fill').forEach(bar => {
-            bar.style.width = bar.style.getPropertyValue('--pct') || '0%';
-          });
-          skillObserver.unobserve(e.target);
-        }
-      });
-    }, { threshold: 0.2 });
-    document.querySelectorAll('.skill-card').forEach(c => skillObserver.observe(c));
-
-    /* ── Back to top ── */
-    const btt = document.getElementById('back-to-top');
-    window.addEventListener('scroll', () => btt.classList.toggle('visible', scrollY > 400));
-    btt.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
-  </script>
+<script type="module" src="js/app.js"></script>
 </body>
 </html>
