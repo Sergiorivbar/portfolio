@@ -58,6 +58,7 @@ export const PARADAS = [
   { id: 'abai', tipo: 'hito', corto: 'Abai Technologies', idx: 2 },
   { id: 'dam',  tipo: 'hito', corto: 'DAM',               idx: 4 },
   { id: 'bnp',  tipo: 'hito', corto: 'BNP Paribas',       idx: 6 },
+  { id: 'utad', tipo: 'hito', corto: 'U-tad',             idx: 7 },
   { id: 'fama', tipo: 'cima', corto: 'Fama 36',           idx: 8 },
 ].map((p) => ({ ...p, xz: RUTA[p.idx] }));
 
